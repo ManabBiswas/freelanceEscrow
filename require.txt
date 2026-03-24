@@ -1,0 +1,112 @@
+Build a full-stack decentralized web application called “Stellar Freelance Escrow”.
+
+Purpose:
+A secure freelance payment platform where clients deposit funds into a Stellar Soroban smart contract, and funds are only released to freelancers upon approval.
+
+Core Concept:
+Use Stellar Soroban (Rust smart contracts) as the backend logic for handling escrow, deposits, approvals, and refunds.
+
+-----------------------------------
+SMART CONTRACT REQUIREMENTS (Rust - Soroban)
+-----------------------------------
+
+Create a Soroban smart contract with the following functionality:
+
+1. Initialize Escrow:
+   - Inputs: client address, freelancer address, amount
+   - Store escrow details on-chain
+   - Status: "Pending"
+
+2. Deposit Funds:
+   - Client deposits tokens into the contract
+   - Lock funds securely
+
+3. Submit Work:
+   - Freelancer marks work as completed
+   - Status: "Submitted"
+
+4. Approve Payment:
+   - Only client can approve
+   - Transfer funds to freelancer
+   - Status: "Completed"
+
+5. Refund:
+   - Only client can trigger refund before approval
+   - Funds returned to client
+   - Status: "Refunded"
+
+6. Security:
+   - Validate caller identity (client/freelancer)
+   - Prevent double spending
+   - Ensure state transitions are valid
+
+-----------------------------------
+FRONTEND REQUIREMENTS (React)
+-----------------------------------
+
+Build a modern web UI with:
+
+1. Pages:
+   - Home page (project overview)
+   - Create Escrow page
+   - Dashboard (list of escrows)
+   - Escrow Details page
+
+2. Features:
+   - Connect Stellar wallet (Freighter or similar)
+   - Create escrow (client inputs freelancer + amount)
+   - Deposit funds
+   - Freelancer can submit work
+   - Client can approve or refund
+   - Real-time status updates
+
+3. UI Design:
+   - Dark theme with premium fintech style
+   - Glassmorphism cards
+   - Smooth animations (Framer Motion)
+   - Status badges (Pending, Submitted, Completed, Refunded)
+   - Clean, minimal layout
+
+-----------------------------------
+INTEGRATION REQUIREMENTS
+-----------------------------------
+
+1. Connect frontend to Stellar Soroban smart contract
+2. Use Stellar SDK for transactions
+3. Handle wallet signing (Freighter)
+4. Display transaction status and confirmations
+5. Fetch and display escrow data dynamically
+
+-----------------------------------
+EXTRA FEATURES (for hackathon wow factor)
+-----------------------------------
+
+- Add transaction history
+- Add loading animations during blockchain calls
+- Add success/failure notifications
+- Show wallet balance
+- Add copy/share transaction link
+
+-----------------------------------
+DISCLAIMER
+-----------------------------------
+
+Display:
+“This platform uses blockchain smart contracts for escrow. Transactions are immutable and should be used carefully.”
+
+-----------------------------------
+GOAL
+-----------------------------------
+
+The final product should feel like a real-world decentralized freelancing escrow platform, similar to Fiverr/Upwork but powered by Stellar blockchain.
+
+Focus on:
+- Clean architecture
+- Secure smart contract logic
+- Beautiful, premium UI
+- Smooth user experience
+
+Output:
+- Full React project structure
+- Soroban smart contract code in Rust
+- Integration logic between frontend and contract

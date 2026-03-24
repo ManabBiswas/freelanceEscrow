@@ -1,0 +1,10 @@
+# Exclude frontend from language statistics to make Rust the primary language
+frontend/**/* linguist-vendored
+frontend/src/assets/**/* linguist-generated
+
+# Mark package-lock as generated
+package-lock.json linguist-generated
+frontend/package-lock.json linguist-generated
+
+# Ensure Rust files are recognized as the main project content
+*.rs linguist-detectable
